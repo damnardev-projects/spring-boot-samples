@@ -1,0 +1,12 @@
+[versions]
+java = "25"
+spring-boot = "4.2.1"
+sonarqube = "7.6.0.18749"
+jacoco = "0.8.16"
+
+[libraries]
+spring-boot-bom = { group = "org.springframework.boot", name = "spring-boot-dependencies", version.ref = "spring-boot" }
+spring-boot-gradle-plugin = { group = "org.springframework.boot", name = "spring-boot-gradle-plugin", version.ref = "spring-boot" }
+
+[plugins]
+sonarqube = { id = "org.sonarqube", version.ref = "sonarqube" }
