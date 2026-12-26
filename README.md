@@ -1,6 +1,6 @@
-# Gradle Spring Boot Template
+# Spring Boot Sample
 
-Ce projet Java / Spring Boot peut servir de modèle pour un nouveau projet. Il utilise Gradle pour gérer le cycle de vie du projet et les dépendances.
+Ce projet contient des exemples de code Spring Boot. Il utilise Gradle pour gérer le cycle de vie du projet et les dépendances.
 
 ## Structure du projet
 
@@ -28,7 +28,7 @@ Le répertoire `buildSrc/` contient les plugins de convention partagés par les 
     - `common-conventions` : applique les conventions communes à tous les modules.
     - `org.springframework.boot` : applique le plugin Spring Boot. Cette convention permet de configurer un module en tant qu'application Spring Boot.
 
-Les modules `projects/common` et `projects/cli` sont des exemples du template. Le module `projects/common` est une bibliothèque partagée, et le module `projects/cli` est une application en ligne de commande qui dépend de `projects/common`.
+Le répertoire `projects/` contient les exemples. Chaque exemple est un module Gradle indépendant, et possède son propre `README.md` avec une description de l'exemple et les commandes pour lancer le projet.
 
 ## Installation
 
@@ -40,22 +40,7 @@ Une fois le projet cloné, exécutez la commande `./gradlew build` pour téléch
 - `./gradlew build` : compile le projet, exécute les tests et assemble les artefacts
 - `./gradlew test` : exécute les tests unitaires
 - `./gradlew aggregate` : génère le rapport de couverture agrégé JaCoCo dans `build/reports/jacoco/aggregate/`
-- `./gradlew :projects:cli:bootRun` : exécute l'application en ligne de commande
-- `./gradlew :projects:cli:installDist` : installe la distribution de l'application dans `projects/cli/build/install/`
 - `./gradlew sonar` : envoie les données d'analyse et de couverture à SonarQube (nécessite les variables d'environnement `SONAR_URI` et `SONAR_TOKEN`)
-
-## Ajouter une dépendance
-
-Vous devez éditer le fichier `gradle/libs.versions.toml` et ajouter la nouvelle dépendance dans la section `[libraries]`, puis modifier le fichier `buildSrc/src/main/java/fr/damnardev/gradle/plugins/DependenciesConventions.java` pour l'ajouter aux conventions de dépendances.
-
-## Ajouter un module
-
-Pour ajouter un nouveau module dans le projet, vous devez suivre les étapes ci-dessous.
-
-1. Créez le module dans le répertoire `projects`.
-2. Créez le fichier `projects/<module>/build.gradle` et, dans la section `plugins`, ajoutez `id 'library-conventions'` pour appliquer les conventions de bibliothèque ou `id 'application-conventions'` pour appliquer les conventions d'application.
-3. Déclarez le module dans le fichier `settings.gradle` racine avec `include 'projects:new-module'`.
-4. Déclarez le module dans la section `dependencies` du fichier `build.gradle` racine avec `jacocoAggregation project(':projects:new-module')`.
 
 ## GitHub
 
